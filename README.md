@@ -11,3 +11,8 @@ Puis ouvrir http://localhost:8888
 ```bash
 docker compose exec dev python test_env.py
 ```
+## Utilisation (VS Code + Dev Containers)
+1. Installer l'extension **Dev Containers** dans VS Code
+2. Ouvrir le projet : `code .`
+3. Cliquer sur **Reopen in Container**
+   → le conteneur démarre automatiquement ( pas besoin de docker compose up)
