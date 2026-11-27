@@ -1,0 +1,9 @@
+services:
+  dev:
+    build: .
+    image: devstack:latest
+    container_name: devstack
+    ports:
+      - "8888:8888"
+    volumes:
+      - ./code:/workspace
