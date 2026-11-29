@@ -2,6 +2,7 @@
   "name": "devstack AI4Industry",
   "dockerComposeFile": "../docker-compose.yml",
   "service": "dev",
+  "runServices": ["dev", "tensorboard", "worker"],
   "workspaceFolder": "/workspace",
   "customizations": {
     "vscode": {

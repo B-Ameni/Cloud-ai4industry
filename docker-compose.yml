@@ -1,4 +1,6 @@
 services:
+
+  # Service 1 : environnement principal Jupyter
   dev:
     build: .
     image: devstack:latest
@@ -7,3 +9,33 @@ services:
       - "8888:8888"
     volumes:
       - ./code:/workspace
+    networks:
+      - ai4industry
+
+  # Service 2 : visualisation des entraînements IA
+  tensorboard:
+    image: devstack:latest
+    container_name: ai4industry-tensorboard
+    command: tensorboard --logdir=/workspace/runs --host=0.0.0.0 --port=6006
+    ports:
+      - "6006:6006"
+    volumes:
+      - ./code:/workspace
+    depends_on:
+      - dev
+    networks:
+      - ai4industry
+
+  # Service 3 : exécution indépendante de scripts Python
+  worker:
+    image: devstack:latest
+    container_name: ai4industry-worker
+    command: ["sleep", "infinity"]
+    volumes:
+      - ./code:/workspace
+    networks:
+      - ai4industry
+
+networks:
+  ai4industry:
+    driver: bridge
